@@ -36,8 +36,8 @@ jobs:
           docker run --rm -v "${{ github.workspace }}:/ws" -w /ws \
             ros@sha256:00b8d47a6e6384a2834e3d01fa87ae767876543baa574f2d64a75c04ea33c698 \
             bash -lc "source /opt/ros/jazzy/setup.bash && \
-              colcon --log-base /tmp/log build --build-base /tmp/build --install-base /tmp/install --packages-select Autonomous_Systems_Project_Team_23 && \
-              colcon --log-base /tmp/log test --build-base /tmp/build --install-base /tmp/install --packages-select Autonomous_Systems_Project_Team_23 && \
+              colcon --log-base /tmp/log build --build-base /tmp/build --install-base /tmp/install --packages-select ackermann_vehicle && \
+              colcon --log-base /tmp/log test --build-base /tmp/build --install-base /tmp/install --packages-select ackermann_vehicle && \
               colcon --log-base /tmp/log test-result --test-result-base /tmp/build --verbose"
 
   firmware:
@@ -48,7 +48,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Arduino CLI
-        uses: arduino/setup-arduino-cli@81d310742121c928ea9c8bbd407b4217b432ae02 # v2.0.0
+        uses: arduino/setup-arduino-cli@b3cda96fddef6af6c56b4c5efb5c47e2357935db # v2.1.0
 
       - name: Install Arduino cores and libraries
         run: |
@@ -59,4 +59,4 @@ jobs:
       - name: Compile Uno and Pico firmware sketches
         run: |
           arduino-cli compile --fqbn arduino:avr:uno arduino/vehicle_controller
-          arduino-cli compile --fqbn arduino:mbed_rp2040:pico arduino/pico_ms4_all_tracks
+          arduino-cli compile --fqbn arduino:mbed_rp2040:pico arduino/pico_all_tracks
