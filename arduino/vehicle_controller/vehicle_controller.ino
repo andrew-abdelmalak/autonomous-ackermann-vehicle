@@ -1,6 +1,6 @@
 /*
- * MS3 Vehicle Controller – Team 23 (FINAL TUNED)
- * Autonomous Ackermann Vehicle (MCTR1002)
+ * Ackermann Vehicle Controller (Arduino Uno)
+ * Autonomous Ackermann Vehicle
  *
  * Serial: Raspberry Pi USB-A -> Arduino USB-B (/dev/ttyUSB0)
  * Command format: SPD:<float>,STR:<float>\n
@@ -123,7 +123,7 @@ void setup() {
   last_cmd_time     = millis();
   last_control_time = millis();
 
-  Serial.println(F("MS3 Team 23 ready"));
+  Serial.println(F("Ackermann vehicle controller ready"));
   Serial.print(F("ENA=D")); Serial.print(MOTOR_ENA);
   Serial.print(F(" IN1=D")); Serial.print(MOTOR_IN1);
   Serial.print(F(" IN2=D")); Serial.print(MOTOR_IN2);

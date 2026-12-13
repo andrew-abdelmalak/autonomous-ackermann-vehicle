@@ -59,4 +59,4 @@ jobs:
       - name: Compile Uno and Pico firmware sketches
         run: |
           arduino-cli compile --fqbn arduino:avr:uno arduino/vehicle_controller
-          arduino-cli compile --fqbn arduino:mbed_rp2040:pico arduino/pico_ms4_all_tracks
+          arduino-cli compile --fqbn arduino:mbed_rp2040:pico arduino/pico_all_tracks

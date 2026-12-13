@@ -1,5 +1,5 @@
 /*
- * MS4 Vehicle Controller – Team 23 (Raspberry Pi Pico Version)
+ * Ackermann Vehicle Controller (Raspberry Pi Pico RP2040)
  *
  * Serial command format from Pi:
  *   SPD:<float>,STR:<float>\n
@@ -126,7 +126,7 @@ void setup() {
   last_control_time = millis();
   last_telemetry_time = millis();
 
-  Serial.println(F("MS4 Team 23 ready (Raspberry Pi Pico)"));
+  Serial.println(F("Ackermann vehicle controller ready (Raspberry Pi Pico)"));
   Serial.println(F("Streaming VEL/THETA telemetry"));
 }
 
