@@ -1,0 +1,20 @@
+{
+  "source": "README.md, Quantitative Summary (Exported Localization Artifacts)",
+  "status": "summary_only",
+  "scenarios": {
+    "straight": {
+      "duration_s": 10.34,
+      "position_rmse_cm": {"noisy": 4.17, "filtered": 0.71},
+      "heading_rmse_deg": {"noisy": 2.19, "filtered": 0.42},
+      "speed_rmse_mps": {"noisy": 0.0495, "filtered": 0.0243},
+      "reduction_percent": {"position": 82.9, "heading": 81.0, "speed": 51.0}
+    },
+    "racing": {
+      "duration_s": 10.64,
+      "position_rmse_cm": {"noisy": 4.17, "filtered": 0.69},
+      "heading_rmse_deg": {"noisy": 2.19, "filtered": 0.42},
+      "speed_rmse_mps": {"noisy": 0.0502, "filtered": 0.0265},
+      "reduction_percent": {"position": 83.5, "heading": 80.7, "speed": 47.2}
+    }
+  }
+}
