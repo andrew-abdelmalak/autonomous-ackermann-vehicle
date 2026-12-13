@@ -1,5 +1,5 @@
 # Host-side tooling only. The ROS 2 package itself is built by colcon from
-# src/Autonomous_Systems_Project_Team_23/setup.py, and colcon test runs the
+# src/ackermann_vehicle/setup.py, and colcon test runs the
 # ament linters (ament_copyright, ament_flake8, ament_pep257) plus the unit tests.
 
 [tool.ruff]

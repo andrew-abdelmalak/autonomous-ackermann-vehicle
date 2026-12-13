@@ -2,12 +2,12 @@
 
 ## Supported versions
 
-Only the latest release receives security fixes. Older development milestones are not supported.
+Only the latest release receives security fixes. Older pre-1.1 releases are not supported.
 
 | Version | Supported |
 |---|---|
-| `1.0.x` (`v1.0.0`) | Yes |
-| Pre-1.0 milestones | No |
+| `1.1.x` (`v1.1.0`) | Yes |
+| `< 1.1.0` | No |
 
 ## Report a vulnerability
 

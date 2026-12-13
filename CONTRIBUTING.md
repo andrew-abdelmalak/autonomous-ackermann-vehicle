@@ -30,26 +30,26 @@ ruff format --check .
 docker run --rm -v "$PWD:/ws" -w /ws \
   ros@sha256:00b8d47a6e6384a2834e3d01fa87ae767876543baa574f2d64a75c04ea33c698 \
   bash -lc "source /opt/ros/jazzy/setup.bash && \
-    colcon --log-base /tmp/log build --build-base /tmp/build --install-base /tmp/install --packages-select Autonomous_Systems_Project_Team_23 && \
-    colcon --log-base /tmp/log test --build-base /tmp/build --install-base /tmp/install --packages-select Autonomous_Systems_Project_Team_23 && \
+    colcon --log-base /tmp/log build --build-base /tmp/build --install-base /tmp/install --packages-select ackermann_vehicle && \
+    colcon --log-base /tmp/log test --build-base /tmp/build --install-base /tmp/install --packages-select ackermann_vehicle && \
     colcon --log-base /tmp/log test-result --test-result-base /tmp/build --verbose"
 
 # Embedded firmware compilation checks
 arduino-cli compile --fqbn arduino:avr:uno arduino/vehicle_controller
-arduino-cli compile --fqbn arduino:mbed_rp2040:pico arduino/pico_ms4_all_tracks
+arduino-cli compile --fqbn arduino:mbed_rp2040:pico arduino/pico_all_tracks
 ```
 
 ## Make your change
 
 1. Create a branch from `main`: `git switch -c fix/short-description`.
 2. Keep each pull request scoped to one problem.
-3. Add or update unit tests in `src/Autonomous_Systems_Project_Team_23/test/` for any math, planner, controller, or localization change.
+3. Add or update unit tests in `src/ackermann_vehicle/test/` for any math, planner, controller, or localization change.
 4. Keep `paper/` and `docs/autonomous_ackermann_vehicle_paper.pdf` in sync if algorithm parameters or equations change.
 5. Follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) (`feat:`, `fix:`, `docs:`, `test:`, `ci:`).
 
 ## Team members
 
-MCTR 1002 Autonomous Systems, Team 23 (German University in Cairo):
+Project contributors (German University in Cairo):
 
 | Name | GitHub |
 |---|---|
