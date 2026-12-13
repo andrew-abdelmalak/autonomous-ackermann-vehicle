@@ -220,6 +220,25 @@ tbody td { color: var(--muted); font-variant-numeric: tabular-nums; }
 .limits-grid ul { display: grid; gap: 13px; margin: 0; padding-left: 20px; color: var(--muted); font-size: .92rem; }
 .limits-grid li::marker { color: var(--accent-strong); }
 
+.ask-card { max-width: 820px; padding: 28px 30px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.ask-label { display: block; margin-bottom: 10px; color: var(--accent-strong); font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.ask-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px; }
+.ask-row input { flex: 1 1 240px; min-width: 0; min-height: 46px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); font-size: .98rem; }
+.ask-row input::placeholder { color: var(--faint); }
+.ask-row input:focus { border-color: var(--accent); }
+.ask-submit { flex: 0 0 auto; justify-content: center; padding-inline: 22px; }
+.ask-try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.ask-try span { color: var(--faint); font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.ask-try button { min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--muted); font-size: .82rem; text-align: left; }
+.ask-try button:hover { border-color: var(--accent); color: var(--ink); }
+.ask-status { min-height: 1.5em; margin: 18px 0 0; color: var(--muted); font-size: .88rem; }
+.ask-results { display: grid; gap: 14px; margin: 14px 0 0; padding: 0; list-style: none; }
+.ask-results li { padding: 18px 20px; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 12px; background: var(--paper); }
+.ask-where { margin: 0 0 8px; color: var(--accent-strong); font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.ask-text { margin: 0 0 12px; color: var(--ink); font-size: .94rem; line-height: 1.6; }
+.ask-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent-strong); font-size: .85rem; font-weight: 750; }
+.ask-quality { margin: 18px 0 0; color: var(--faint); font-size: .78rem; }
+
 .team-section { padding-bottom: 130px; }
 .team-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .62fr); gap: 80px; align-items: start; }
 .team-grid h2 { margin: 18px 0 22px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.4rem, 5vw, 4.6rem); font-weight: 500; letter-spacing: -.05em; line-height: 1; }
@@ -279,6 +298,9 @@ tbody td { color: var(--muted); font-variant-numeric: tabular-nums; }
   .arch-arrow { transform: rotate(90deg); }
   .architecture-connector { min-width: 0; height: 24px; margin: 0 50%; border: 0; border-left: 1px solid var(--line); }
   .architecture-connector span { top: 0; right: auto; bottom: 0; left: -1px; width: 1px; height: auto; }
+  .ask-card { padding: 20px 18px; }
+  .ask-submit { width: 100%; }
+  .ask-try button { width: 100%; border-radius: 12px; }
   .team-section { padding-bottom: 92px; }
   .footer-inner { flex-direction: column; }
 }
