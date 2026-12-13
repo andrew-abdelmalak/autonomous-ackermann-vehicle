@@ -50,3 +50,7 @@ paper/*.pdf
 # Secrets
 .env
 *.key
+
+# Third-party site files (fetched by scripts/fetch_vendor.py and Pages workflow)
+site/vendor/
+site/pdfjs/

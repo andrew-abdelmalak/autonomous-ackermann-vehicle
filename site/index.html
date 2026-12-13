@@ -34,6 +34,7 @@
         <a href="#evidence">Evidence</a>
         <a href="#system">System</a>
         <a href="#scope">Scope</a>
+        <a href="#ask">Ask</a>
         <a href="#team">Team</a>
       </nav>
       <button class="theme-button" id="theme-button" type="button" aria-pressed="false">
@@ -324,10 +325,39 @@
       </div>
     </section>
 
+    <section class="section ask-section" id="ask" aria-labelledby="ask-title">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">04 / Ask the paper</p>
+          <h2 id="ask-title">Search the paper directly in your browser.</h2>
+          <p>Query the 5-page IEEE paper locally. It returns the three passages closest in meaning to your question, links directly to their pages in the <a href="pdfjs/web/viewer.html?file=../../docs/autonomous_ackermann_vehicle_paper.pdf">PDF viewer</a>, and never generates an answer of its own.</p>
+        </div>
+
+        <div class="ask-card">
+          <form class="ask-form" id="ask-form" role="search">
+            <label class="ask-label" for="ask-input">Your question</label>
+            <div class="ask-row">
+              <input id="ask-input" type="search" placeholder="How much did the Kalman filter reduce position RMSE?" autocomplete="off" enterkeyhint="search" maxlength="200" required>
+              <button type="submit" class="button button-primary ask-submit">Search</button>
+            </div>
+          </form>
+          <div class="ask-try">
+            <span>Try</span>
+            <button type="button" data-ask>How much did the Kalman filter reduce position RMSE?</button>
+            <button type="button" data-ask>Why did the hardware migrate from Arduino Uno to Pico?</button>
+            <button type="button" data-ask>What are the main limitations of the autonomy stack?</button>
+          </div>
+          <p class="ask-status" id="ask-status" role="status" aria-live="polite"></p>
+          <ol class="ask-results" id="ask-results" aria-label="Matching passages"></ol>
+          <p class="ask-quality" id="ask-quality">Tested on 16 paper questions: 14 of 16 answered in the top three (hit@3 = 0.875).</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section team-section" id="team" aria-labelledby="team-title">
       <div class="shell team-grid">
         <div>
-          <p class="eyebrow">04 / Team and Acknowledgments</p>
+          <p class="eyebrow">05 / Team and Acknowledgments</p>
           <h2 id="team-title">Built together, credited together.</h2>
           <p>We built this as a six-person team at the German University in Cairo. The site does not assign individual roles because the project record does not define them.</p>
           <div class="hero-links">
@@ -361,5 +391,6 @@
   </footer>
 
   <script src="app.js" defer></script>
+  <script type="module" src="ask.js"></script>
 </body>
 </html>
