@@ -161,8 +161,8 @@ Values below come from [`autonomy_stack.launch.py`](src/ackermann_vehicle/launch
 │   └── social-preview.png               # Rendered 1280x640 social preview image
 ├── docs/
 │   ├── autonomous_ackermann_vehicle_paper.pdf
-│   ├── MS1_Literature_Review.pdf
-│   └── MS5_Final_Report.pdf
+│   ├── Literature_Review.pdf
+│   └── Final_Report.pdf
 ├── paper/
 │   ├── main.tex                         # IEEEtran paper source synced with code
 │   ├── references.bib
