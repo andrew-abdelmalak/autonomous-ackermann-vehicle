@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-14
+
 ### Added
 
 - Deterministic `pytest` unit and localization verification suite covering angle wrapping, quintic blend, Ackermann kinematics, SDF obstacle parsing and racing clearance planning, city loop projection, PID speed and Stanley lateral control laws, and 5-state Kalman filter gain checks.
@@ -27,5 +29,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Arduino Uno (`vehicle_controller.ino`) and Raspberry Pi Pico RP2040 (`pico_ms4_all_tracks.ino`) serial actuator and IMU/encoder firmware.
 - Compiled IEEE paper (`docs/autonomous_ackermann_vehicle_paper.pdf`), LaTeX source (`paper/main.tex`), and course milestone PDFs (`docs/`).
 
-[Unreleased]: https://github.com/andrew-abdelmalak/autonomous-ackermann-vehicle/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/andrew-abdelmalak/autonomous-ackermann-vehicle/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/andrew-abdelmalak/autonomous-ackermann-vehicle/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/andrew-abdelmalak/autonomous-ackermann-vehicle/releases/tag/v1.0.0

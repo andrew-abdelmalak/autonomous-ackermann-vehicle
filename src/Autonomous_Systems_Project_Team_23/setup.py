@@ -12,7 +12,7 @@ package_name = 'Autonomous_Systems_Project_Team_23'
 
 setup(
     name=package_name,
-    version='1.0.0',
+    version='1.1.0',
     packages=find_packages(exclude=['test']),
     data_files=[
         ('share/ament_index/resource_index/packages', ['resource/' + package_name]),
@@ -48,7 +48,7 @@ setup(
     maintainer_email='127993352+andrew-abdelmalak@users.noreply.github.com',
     description=(
         'Planning, control, and Kalman filter localization nodes for a '
-        '1:10 scale Ackermann vehicle in ROS 2 Jazzy and Gazebo Harmonic.'
+        'scaled Ackermann vehicle in ROS 2 Jazzy and Gazebo Harmonic.'
     ),
     license='MIT',
     extras_require={'test': ['pytest']},
