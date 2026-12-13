@@ -9,7 +9,7 @@
       heading: { noisy: 2.19, filtered: 0.42, unit: 'deg', gain: 81.0 },
       speed: { noisy: 0.0495, filtered: 0.0243, unit: 'm/s', gain: 51.0 },
       defaultSignal: 'x',
-      image: 'assets/ms5_track1_overview.png',
+      image: 'assets/straight-track-overview.png',
       caption: 'Straight-track exported state histories. This is a static source figure, not a live chart.'
     },
     racing: {
@@ -19,7 +19,7 @@
       heading: { noisy: 2.19, filtered: 0.42, unit: 'deg', gain: 80.7 },
       speed: { noisy: 0.0502, filtered: 0.0265, unit: 'm/s', gain: 47.2 },
       defaultSignal: 'y',
-      image: 'assets/ms5_racing_xy_path.png',
+      image: 'assets/racing-xy-path.png',
       caption: 'Racing-track exported XY path. This is a static source figure, not a live chart.'
     }
   };

@@ -61,7 +61,7 @@
           <p class="hero-result"><span>4.17</span><small>cm noisy</small><b aria-hidden="true">→</b><span>0.71</span><small>cm filtered</small></p>
           <p class="hero-card-foot">82.9% lower in the recorded run</p>
           <div class="rule"></div>
-          <p class="honesty-note"><strong>Scope note</strong> This page replays recorded simulation output. It is not live and it is not hardware telemetry.</p>
+          <p class="honesty-note"><strong>Scope note</strong> This page shows recorded simulation results. It is not live and it is not hardware telemetry.</p>
         </div>
       </div>
     </section>
@@ -71,10 +71,10 @@
         <div class="section-heading">
           <p class="eyebrow">01 / Recorded localization</p>
           <h2 id="evidence-title">The filter is strongest where the evidence is strongest: simulation.</h2>
-          <p>Gazebo publishes ideal odometry. The localization node adds Gaussian measurement noise, then filters the five-state estimate. The cards and table below use the README values. The replay panel is wired for the exporter’s real history CSV and will never generate substitute points.</p>
+          <p>Gazebo publishes ideal odometry. The localization node adds Gaussian measurement noise, then filters the five-state estimate. The cards and table below use the README values.</p>
         </div>
 
-        <div class="replay-card" id="replay-card">
+        <div class="replay-card" id="replay-card" hidden>
           <div class="replay-header">
             <div>
               <div class="eyebrow-row"><span class="status-pill">Simulation replay</span><span class="mono" id="data-status">Checking for recorded trace…</span></div>
@@ -175,11 +175,11 @@
 
         <div class="static-evidence">
           <figure class="evidence-figure">
-            <img id="static-plot" src="assets/ms5_track1_overview.png" width="2100" height="1500" loading="lazy" alt="Recorded straight-track localization plot with ideal, noisy and Kalman-filtered state histories.">
+            <img id="static-plot" src="assets/straight-track-overview.png" width="2100" height="1500" loading="lazy" alt="Recorded straight-track localization plot with ideal, noisy and Kalman-filtered state histories.">
             <figcaption><span class="eyebrow">Recorded figure</span><span id="static-caption">Straight-track exported state histories. This is a static source figure, not a live chart.</span></figcaption>
           </figure>
           <figure class="evidence-figure">
-            <img src="assets/ms5_racing_xy_path.png" width="1200" height="900" loading="lazy" alt="Recorded racing-track localization XY plot showing ideal, noisy and Kalman-filtered paths.">
+            <img src="assets/racing-xy-path.png" width="1200" height="900" loading="lazy" alt="Recorded racing-track localization XY plot showing ideal, noisy and Kalman-filtered paths.">
             <figcaption><span class="eyebrow">Recorded figure</span>Racing-track exported XY path. The figure shows the recorded span available in the repository.</figcaption>
           </figure>
         </div>
@@ -269,7 +269,7 @@
 
         <div class="hardware-evidence">
           <figure class="evidence-figure hardware-photo">
-            <img src="assets/m2_hardware_actuator_test.png" width="464" height="572" loading="lazy" alt="Scaled Ackermann vehicle chassis with its controller board, wiring and battery pack during an actuator test.">
+            <img src="assets/hardware-actuator-test.png" width="464" height="572" loading="lazy" alt="Scaled Ackermann vehicle chassis with its controller board, wiring and battery pack during an actuator test.">
             <figcaption><span class="eyebrow">Hardware artifact</span>Our chassis during actuator testing. This image documents bring-up, not a hardware localization metric.</figcaption>
           </figure>
           <div class="hardware-copy">
