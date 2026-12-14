@@ -309,3 +309,19 @@ tbody td { color: var(--muted); font-variant-numeric: tabular-nums; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Native controls: no browser-default search decoration (site rule 2026-12-14) */
+input[type="search"]{-webkit-appearance:none;appearance:none}
+input[type="search"]::-webkit-search-cancel-button,input[type="search"]::-webkit-search-decoration,input[type="search"]::-webkit-search-results-button,input[type="search"]::-webkit-search-results-decoration{-webkit-appearance:none;appearance:none;display:none}
+
+select{-webkit-appearance:none;appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
+select:hover{border-color:var(--accent)}
+select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@supports (appearance:base-select){select,select::picker(select){appearance:base-select}select{background-image:none;padding-right:10px;gap:10px;align-items:center}select::picker-icon{color:var(--ink)}select:open::picker-icon{rotate:180deg}select::picker(select){background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:4px}option{padding:6px 10px;border-radius:5px;cursor:pointer}option:hover,option:focus-visible{background:var(--line)}option:checked{background:var(--accent);color:#fff}option::checkmark{display:none}}
+input[type="range"]{-webkit-appearance:none;appearance:none;height:24px;background:transparent;cursor:pointer}
+input[type="range"]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+input[type="range"]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:var(--accent);border:2px solid var(--paper)}
+input[type="range"]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--paper)}
+input[type="range"]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+input[type="range"]:disabled{cursor:not-allowed}
