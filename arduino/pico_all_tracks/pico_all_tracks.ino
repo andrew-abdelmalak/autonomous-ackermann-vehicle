@@ -131,16 +131,17 @@ void setup() {
 }
 
 void loop() {
+  static bool discard = false;
   while (Serial.available()) {
     char c = Serial.read();
     if (c == '\n' || c == '\r') {
       buf[buf_idx] = '\0';
-      if (buf_idx > 0) {
-        parseCommand(buf);
-        last_cmd_time = millis();
-      }
+      if (!discard && buf_idx > 0) parseCommand(buf);
       buf_idx = 0;
-    } else if (buf_idx < (int)sizeof(buf) - 1) {
+      discard = false;
+    } else if (c == '\0' || buf_idx >= (int)sizeof(buf) - 1) {
+      discard = true;  // Never accept the prefix of a truncated frame.
+    } else if (!discard) {
       buf[buf_idx++] = c;
     }
   }
@@ -181,14 +182,19 @@ void parseCommand(const char* line) {
     return;
   }
 
-  const char* spd_ptr = strstr(line, "SPD:");
-  const char* str_ptr = strstr(line, "STR:");
-  if (spd_ptr) {
-    cmd_speed = atof(spd_ptr + 4);
-  }
-  if (str_ptr) {
-    cmd_steering = atof(str_ptr + 4);
-  }
+  // Commit both targets and refresh the watchdog only for a complete frame.
+  if (strncmp(line, "SPD:", 4) != 0) return;
+  char* end;
+  float speed = strtod(line + 4, &end);
+  if (end == line + 4 || strncmp(end, ",STR:", 5) != 0) return;
+  const char* start = end + 5;
+  float steering = strtod(start, &end);
+  if (end == start || *end != '\0') return;
+  if (!isfinite(speed) || fabs(speed) > SPEED_MAX ||
+      !isfinite(steering) || fabs(steering) > STEERING_MAX) return;
+  cmd_speed = speed;
+  cmd_steering = steering;
+  last_cmd_time = millis();
 }
 
 void updateMeasuredSpeed(float dt_s) {

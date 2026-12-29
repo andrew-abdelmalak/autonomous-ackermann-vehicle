@@ -50,6 +50,9 @@ jobs:
       - name: Set up Arduino CLI
         uses: arduino/setup-arduino-cli@b3cda96fddef6af6c56b4c5efb5c47e2357935db # v2.1.0
 
+      - name: Test drive watchdogs with a simulated clock
+        run: python3 tests/test_watchdog.py
+
       - name: Install Arduino cores and libraries
         run: |
           arduino-cli core update-index
