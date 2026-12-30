@@ -24,10 +24,9 @@
     }
   };
 
-  var DATA_URLS = {
-    straight: 'data/straight.csv',
-    racing: 'data/racing.csv'
-  };
+  // Set a path only when the corresponding exporter CSV is archived with the site.
+  var DATA_URLS = { straight: null, racing: null, city: null };
+  var requestId = 0;
 
   var state = {
     scenario: 'straight',
@@ -100,17 +99,31 @@
 
   function parseCsv(text) {
     var lines = text.trim().split(/\r?\n/).filter(Boolean);
-    if (lines.length < 2) throw new Error('CSV has no data rows');
+    if (lines.length < 3) throw new Error('Need at least two samples');
     var headers = lines[0].split(',').map(function (header) { return header.trim(); });
+    var required = ['time_sec'];
+    ['ideal', 'noisy', 'filtered'].forEach(function (series) {
+      ['x', 'y', 'theta', 'speed'].forEach(function (signal) {
+        required.push(series + '_' + signal);
+      });
+    });
+    if (new Set(headers).size !== headers.length || required.some(key => !headers.includes(key))) {
+      throw new Error('Invalid localization columns');
+    }
+    var previous = -Infinity;
     return lines.slice(1).map(function (line) {
       var values = line.split(',');
+      if (values.length !== headers.length) throw new Error('Invalid column count');
       var row = {};
       headers.forEach(function (header, index) {
+        if (!values[index].trim() || !Number.isFinite(Number(values[index]))) {
+          throw new Error('Invalid sample');
+        }
         row[header] = Number(values[index]);
       });
+      if (row.time_sec <= previous) throw new Error('Invalid time order');
+      previous = row.time_sec;
       return row;
-    }).filter(function (row) {
-      return Number.isFinite(row.time_sec);
     });
   }
 
@@ -164,6 +177,11 @@
   }
 
   function loadData() {
+    var id = ++requestId;
+    if (!DATA_URLS[state.scenario]) {
+      showEmptyState('Recorded trace not found in this checkout.');
+      return;
+    }
     dataStatus.textContent = 'Checking for recorded trace…';
     dataStatus.classList.remove('status-error');
     fetch(DATA_URLS[state.scenario], { cache: 'no-store' })
@@ -172,13 +190,13 @@
         return response.text();
       })
       .then(function (text) {
-        var rows = parseCsv(text);
-        if (!rows.length) throw new Error('trace is empty');
-        state.rows = rows;
+        if (id !== requestId) return;
+        state.rows = parseCsv(text);
         showLoadedState();
+        qs('#replay-card').hidden = false;
       })
       .catch(function () {
-        showEmptyState('Recorded trace not found in this checkout.');
+        if (id === requestId) showEmptyState('Recorded trace unavailable.');
       });
   }
 
@@ -322,6 +340,9 @@
   });
   timeline.addEventListener('input', updateCursor);
   playButton.addEventListener('click', togglePlayback);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopPlayback();
+  });
   window.addEventListener('beforeunload', stopPlayback);
 
   updateMetrics();
